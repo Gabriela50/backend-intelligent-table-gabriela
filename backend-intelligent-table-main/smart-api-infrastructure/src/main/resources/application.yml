@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: edulive-api
+  data:
+    mongodb:
+      # Use URI from environment or default to local Docker credentials
+      uri: ${MONGODB_URI:mongodb://admin:admin_password@localhost:27017/edulive_db?authSource=admin}
+  ai:
+    openai:
+      # Groq exposes an OpenAI-compatible REST API
+      api-key: ${GROQ_API_KEY:REPLACE_WITH_YOUR_KEY}
+      base-url: https://api.groq.com/openai
+      chat:
+        options:
+          model: meta-llama/llama-4-scout-17b-16e-instruct
+          temperature: 0.2
+
+app:
+  frontend:
+    url: ${FRONTEND_URL:http://localhost:5173}
